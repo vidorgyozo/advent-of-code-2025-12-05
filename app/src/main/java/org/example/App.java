@@ -7,7 +7,9 @@ import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class App {
 
@@ -30,15 +32,37 @@ public class App {
                 }
             }
         }
-        long fresh = 0;
-        for(Long number : numbers){
+        List<long[]> freshRanges = new  ArrayList<>();
+        boolean optimized = true;
+        while(optimized){
+            optimized = false;
             for(long[] range : ranges){
-                if(number>=range[0] && number<=range[1]){
-                    fresh++;
-                    break;
+                boolean extended = false;
+                for(long[] freshRange : freshRanges) {
+                    if((range[0] <= freshRange[1] && range[1] >= freshRange[0])){
+                        optimized = true;
+                        extended = true;
+                        freshRange[0] = Math.min(range[0], freshRange[0]);
+                        freshRange[1] = Math.max(range[1], freshRange[1]);
+                        break;
+                    }
+                }
+                if(!extended){
+                    freshRanges.add(range);
                 }
             }
+            if(optimized){
+                ranges = freshRanges;
+                freshRanges = new  ArrayList<>();
+            }
         }
-        System.out.println(fresh);
+
+        long sum = 0;
+        for(long[] range : freshRanges){
+            System.out.println(range[0] + "-" + range[1]);
+            sum += range[1] - range[0] + 1;
+        }
+
+        System.out.println(sum);
     }
 }
