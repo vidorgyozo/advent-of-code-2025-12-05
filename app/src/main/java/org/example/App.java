@@ -7,23 +7,21 @@ import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 public class App {
 
-    public static void main(String[] args) {
+    public static void main(final String[] args) {
         final InputStream is = App.class.getClassLoader().getResourceAsStream("input.txt");
         final BufferedReader br = new BufferedReader(new InputStreamReader(is));
         final String[] lines = br.lines().toArray(String[]::new);
         List<long[]> ranges = new ArrayList<>();
-        List<Long> numbers = new ArrayList<>();
+        final List<Long> numbers = new ArrayList<>();
         for (int i = 0; i < lines.length; i++) {
-            String line = lines[i];
-            if (!line.isBlank()){
-                if (line.contains("-")){
-                    long[] range = new long[2];
+            final String line = lines[i];
+            if (!line.isBlank()) {
+                if (line.contains("-")) {
+                    final long[] range = new long[2];
                     range[0] = Long.parseLong(line.split("-")[0]);
                     range[1] = Long.parseLong(line.split("-")[1]);
                     ranges.add(range);
@@ -32,14 +30,14 @@ public class App {
                 }
             }
         }
-        List<long[]> freshRanges = new  ArrayList<>();
+        List<long[]> freshRanges = new ArrayList<>();
         boolean optimized = true;
-        while(optimized){
+        while (optimized) {
             optimized = false;
-            for(long[] range : ranges){
+            for (final long[] range : ranges) {
                 boolean extended = false;
-                for(long[] freshRange : freshRanges) {
-                    if((range[0] <= freshRange[1] && range[1] >= freshRange[0])){
+                for (final long[] freshRange : freshRanges) {
+                    if ((range[0] <= freshRange[1] && range[1] >= freshRange[0])) {
                         optimized = true;
                         extended = true;
                         freshRange[0] = Math.min(range[0], freshRange[0]);
@@ -47,18 +45,18 @@ public class App {
                         break;
                     }
                 }
-                if(!extended){
+                if (!extended) {
                     freshRanges.add(range);
                 }
             }
-            if(optimized){
+            if (optimized) {
                 ranges = freshRanges;
-                freshRanges = new  ArrayList<>();
+                freshRanges = new ArrayList<>();
             }
         }
 
         long sum = 0;
-        for(long[] range : freshRanges){
+        for (final long[] range : freshRanges) {
             System.out.println(range[0] + "-" + range[1]);
             sum += range[1] - range[0] + 1;
         }
