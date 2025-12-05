@@ -6,15 +6,39 @@ package org.example;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.List;
 
 public class App {
 
     public static void main(String[] args) {
-        final InputStream is = App.class.getClassLoader().getResourceAsStream("testinput.txt");
+        final InputStream is = App.class.getClassLoader().getResourceAsStream("input.txt");
         final BufferedReader br = new BufferedReader(new InputStreamReader(is));
         final String[] lines = br.lines().toArray(String[]::new);
+        List<long[]> ranges = new ArrayList<>();
+        List<Long> numbers = new ArrayList<>();
         for (int i = 0; i < lines.length; i++) {
-            System.out.println(lines[i]);
+            String line = lines[i];
+            if (!line.isBlank()){
+                if (line.contains("-")){
+                    long[] range = new long[2];
+                    range[0] = Long.parseLong(line.split("-")[0]);
+                    range[1] = Long.parseLong(line.split("-")[1]);
+                    ranges.add(range);
+                } else {
+                    numbers.add(Long.parseLong(line));
+                }
+            }
         }
+        long fresh = 0;
+        for(Long number : numbers){
+            for(long[] range : ranges){
+                if(number>=range[0] && number<=range[1]){
+                    fresh++;
+                    break;
+                }
+            }
+        }
+        System.out.println(fresh);
     }
 }
